@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Alainah Couture — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#e8607a;--rd:#c94060;--ink:#1a1a1a;--cream:#faf8f4;--mid:#f0ece4;--bd:rgba(26,26,26,.1);--sb:#111318;--gold:#c9a84c;--sage:#8fb89a;--lav:#b8a9d4;--card:#fff;--sh:0 2px 16px rgba(0,0,0,.07);}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Jost',sans-serif;background:var(--mid);color:var(--ink);font-size:14px;min-height:100vh;display:flex}
+#lock{position:fixed;inset:0;background:var(--ink);display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:24px}
+.ll{font-family:'Cormorant Garamond',serif;font-size:28px;color:#fff;letter-spacing:.2em;text-transform:uppercase}.ll span{color:var(--rose)}
+.lc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:40px;width:340px;display:flex;flex-direction:column;gap:16px}
+.lc h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;text-align:center}
+.lc p{font-size:12px;color:rgba(255,255,255,.4);text-align:center}
+.lc input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:13px;color:#fff;font-family:'Jost',sans-serif;font-size:14px;outline:none;text-align:center;letter-spacing:.3em}
+.lc input:focus{border-color:var(--rose)}
+.lc button{background:var(--rose);color:#fff;border:none;padding:13px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif}
+.lc button:hover{background:var(--rd)}
+#lkErr{color:var(--rose);font-size:12px;text-align:center;display:none}
+.sb{width:230px;background:var(--sb);min-height:100vh;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-logo{padding:24px 20px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-logo a{font-family:'Cormorant Garamond',serif;font-size:17px;color:#fff;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
+.sb-logo a span{color:var(--rose)}
+.sb-logo small{font-size:9px;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase;display:block;margin-top:3px}
+.sb-nav{padding:12px 0;flex:1}
+.ns{padding:6px 20px 3px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 20px;color:rgba(255,255,255,.55);cursor:pointer;transition:all .2s;border-left:2px solid transparent;font-size:12px}
+.ni:hover{color:#fff;background:rgba(255,255,255,.04)}
+.ni.act{color:#fff;background:rgba(232,96,122,.12);border-left-color:var(--rose)}
+.ni .ic{font-size:14px;width:16px;text-align:center;flex-shrink:0}
+.nb{margin-left:auto;background:var(--rose);color:#fff;font-size:9px;padding:2px 6px;border-radius:10px;font-weight:600}
+.sb-foot{padding:16px 20px;border-top:1px solid rgba(255,255,255,.06)}
+.sb-foot a{font-size:11px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s}
+.sb-foot a:hover{color:var(--rose)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{background:#fff;border-bottom:1px solid var(--bd);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.topbar h1{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400}
+.ta{display:flex;gap:10px}
+.btn{padding:8px 16px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s}
+.br{background:var(--rose);color:#fff}.br:hover{background:var(--rd)}
+.bo{background:none;border:1px solid var(--bd);color:var(--ink)}.bo:hover{border-color:var(--ink)}
+.content{padding:24px 28px;flex:1}
+.panel{display:none}.panel.act{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.sc{background:var(--card);padding:22px;box-shadow:var(--sh);border-top:3px solid var(--rose)}
+.sc.g{border-top-color:var(--gold)}.sc.s{border-top-color:var(--sage)}.sc.l{border-top-color:var(--lav)}
+.sv{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500;line-height:1}
+.sl{font-size:11px;color:rgba(26,26,26,.45);letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+.blk{background:var(--card);box-shadow:var(--sh);margin-bottom:18px}
+.bh{padding:16px 22px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.bh h3{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400}
+.bb{padding:22px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(26,26,26,.5);font-weight:500}
+.fg input,.fg select,.fg textarea{border:1px solid var(--bd);padding:9px 12px;font-family:'Jost',sans-serif;font-size:13px;color:var(--ink);background:var(--cream);outline:none;transition:border-color .2s;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--rose);background:#fff}
+.fg textarea{resize:vertical;min-height:76px;line-height:1.6}
+.fg select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231a1a1a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-color:var(--cream);padding-right:32px;cursor:pointer}
+.fg .hint{font-size:11px;color:rgba(26,26,26,.4);margin-top:2px}
+.gr2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.ff{grid-column:1/-1}
+.uz{border:2px dashed var(--bd);padding:18px;text-align:center;cursor:pointer;transition:all .2s;background:var(--cream);border-radius:2px}
+.uz:hover,.uz.drag{border-color:var(--rose);background:rgba(232,96,122,.03)}
+.uz input{display:none}
+.uz .ui{font-size:26px;margin-bottom:7px;display:block}
+.uz .ut{font-size:12px;color:rgba(26,26,26,.5);line-height:1.5}
+.ip{position:relative;display:inline-block;margin-top:10px}
+.ip img{max-height:140px;max-width:100%;object-fit:contain;border:1px solid var(--bd);display:block}
+.ip .rm{position:absolute;top:-8px;right:-8px;width:20px;height:20px;background:var(--rose);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;line-height:1}
+.twrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:rgba(26,26,26,.4);font-weight:500;padding:11px 13px;text-align:left;border-bottom:1px solid var(--bd);background:var(--cream)}
+td{padding:13px;border-bottom:1px solid var(--bd);font-size:13px;vertical-align:middle}
+tr:hover td{background:rgba(232,96,122,.03)}
+tr:last-child td{border-bottom:none}
+.ti{width:44px;height:56px;object-fit:cover;display:block}
+.tp{width:44px;height:56px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.tn{font-family:'Cormorant Garamond',serif;font-size:16px}
+.tsc{font-size:10px;color:rgba(26,26,26,.4);margin-top:2px}
+.tp2{font-family:'Cormorant Garamond',serif;font-size:16px}
+.pill{display:inline-block;padding:3px 8px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;border-radius:2px}
+.pn{background:#e8f5e9;color:#388e3c}.ps{background:#fce4ec;color:#e8607a}.pl{background:#ede7f6;color:#6a4c93}.p0{background:var(--mid);color:rgba(26,26,26,.4)}
+.ab{display:flex;gap:5px}
+.ib{width:28px;height:28px;border:1px solid var(--bd);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;border-radius:2px}
+.ib:hover{border-color:var(--rose);color:var(--rose)}
+.empty-st{text-align:center;padding:50px 20px;color:rgba(26,26,26,.35)}
+.empty-st .ei{font-size:44px;margin-bottom:14px}
+.cpal{display:flex;flex-wrap:wrap;gap:7px;padding:3px 0}
+.csw{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;position:relative}
+.csw.on{border-color:var(--ink)!important;transform:scale(1.15)}
+.csw.on::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700}
+.tog{position:relative;display:inline-block;width:44px;height:24px}
+.tog input{opacity:0;width:0;height:0}
+.tsl{position:absolute;inset:0;background:#ccc;border-radius:24px;cursor:pointer;transition:.3s}
+.tsl::before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
+.tog input:checked+.tsl{background:var(--rose)}
+.tog input:checked+.tsl::before{transform:translateX(20px)}
+.rev-row{padding:18px 22px;border-bottom:1px solid var(--bd);display:flex;gap:14px;align-items:flex-start}
+.rav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.av1{background:linear-gradient(135deg,var(--rose),#f4c5ce)}.av2{background:linear-gradient(135deg,var(--lav),var(--sage))}.av3{background:linear-gradient(135deg,var(--gold),var(--rose))}.av4{background:linear-gradient(135deg,var(--sage),var(--lav))}.av5{background:linear-gradient(135deg,#f4c5ce,var(--gold))}
+.rname{font-size:13px;font-weight:500}
+.rstars{color:var(--gold);font-size:12px}
+.rtext{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;line-height:1.6;color:rgba(26,26,26,.7);margin-top:5px}
+.rst-pub{background:#e8f5e9;color:#388e3c;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px}
+.rst-hid{background:#fce4ec;color:#e8607a;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px}
+.vi{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;padding:13px 22px;border-bottom:1px solid var(--bd)}
+.vi:last-child{border-bottom:none}
+.vi-th{width:110px;height:62px;background:var(--mid);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:24px;color:rgba(26,26,26,.2)}
+.vi-th img{width:100%;height:100%;object-fit:cover;display:block}
+.vi-t{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;margin-bottom:3px}
+.vi-u{font-size:11px;color:rgba(26,26,26,.4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:350px}
+.lbi{display:grid;grid-template-columns:80px 1fr auto;gap:14px;align-items:center;padding:13px 22px;border-bottom:1px solid var(--bd)}
+.lbi:last-child{border-bottom:none}
+.lbth{width:80px;height:106px;object-fit:cover;border:1px solid var(--bd);display:block}
+.lbph{width:80px;height:106px;background:var(--mid);border:1px dashed var(--bd);display:flex;align-items:center;justify-content:center;font-size:28px;color:rgba(26,26,26,.2)}
+.cig{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:8px}
+.cig-card{border:1px solid var(--bd);background:#fff;overflow:hidden}
+.cig-hd{padding:9px 12px;background:var(--mid);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.cig-hd span{font-size:12px;font-weight:500}
+.cig-bd{padding:12px}
+.cig-img{width:100%;height:110px;object-fit:cover;display:block;border:1px solid var(--bd);margin-bottom:9px}
+.cig-ph{width:100%;height:110px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--bd);margin-bottom:9px;font-size:32px;color:rgba(26,26,26,.2)}
+.sec-row{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--bd)}
+.sec-row:last-child{border-bottom:none}
+.sec-l{display:flex;align-items:center;gap:12px}
+.sec-ic{font-size:18px;width:32px;height:32px;background:var(--mid);display:flex;align-items:center;justify-content:center;border-radius:3px}
+.ban-gr{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ban-p{border:1px solid var(--bd);padding:18px;background:var(--cream)}
+.ban-p h4{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--bd)}
+.ban-pv{width:100%;height:90px;position:relative;overflow:hidden;margin-bottom:11px;border:1px solid var(--bd);display:flex;align-items:flex-end;padding:12px}
+.ban-pv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ban-pv-ov{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.ban-pv-txt{position:relative;z-index:1;color:#fff}
+.ban-pv-lbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.ban-pv-title{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;margin-top:2px}
+.stor-bar{height:5px;background:var(--mid);border-radius:3px;overflow:hidden;margin-top:10px}
+.stor-fill{height:100%;background:var(--rose);border-radius:3px;transition:width .3s}
+.fq-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 22px;border-bottom:1px solid var(--bd);align-items:start}
+.fq-row:last-child{border-bottom:none}
+.fq-q{font-size:13px;font-weight:600;margin-bottom:4px}
+.fq-a{font-size:12px;color:rgba(26,26,26,.5);line-height:1.6}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:12px 18px;font-size:12px;z-index:9999;transform:translateY(60px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:9px;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--sage);flex-shrink:0}
+@media(max-width:900px){.sb{width:200px}.stats{grid-template-columns:1fr 1fr}.gr2,.gr3,.ban-gr{grid-template-columns:1fr}.content{padding:16px}.topbar{padding:0 16px}}
+@media(max-width:640px){.sb{display:none}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="ll">Alainah <span>Couture</span></div>
+  <div class="lc">
+    <h3>Admin Panel</h3>
+    <p>Enter your password to continue</p>
+    <input type="password" id="passInp" placeholder="••••••••" onkeydown="if(event.key==='Enter')unlock()">
+    <div id="lkErr">Incorrect password. Try again.</div>
+    <button onclick="unlock()">Unlock Admin</button>
+    <p style="font-size:10px;color:rgba(255,255,255,.2);">Default: alainah2025</p>
+  </div>
+</div>
+
+<div class="sb">
+  <div class="sb-logo">
+    <a href="alainah-couture.html">Alainah <span>Couture</span></a>
+    <small>Admin Panel</small>
+  </div>
+  <nav class="sb-nav">
+    <div class="ns">Overview</div>
+    <div class="ni act" onclick="showP('dash',this)"><span class="ic">◈</span> Dashboard</div>
+    <div class="ns" style="margin-top:8px">Visuals</div>
+    <div class="ni" onclick="showP('hero',this)"><span class="ic">✦</span> Hero &amp; Banners</div>
+    <div class="ni" onclick="showP('catimg',this)"><span class="ic">🖼</span> Category Photos</div>
+    <div class="ni" onclick="showP('sections',this)"><span class="ic">⊞</span> Sections</div>
+    <div class="ns" style="margin-top:8px">Content</div>
+    <div class="ni" onclick="showP('lookbook',this)"><span class="ic">◈</span> Lookbook <span class="nb" id="lbBadge">0</span></div>
+    <div class="ni" onclick="showP('videos',this)"><span class="ic">▶</span> Videos <span class="nb" id="vidBadge">0</span></div>
+    <div class="ni" onclick="showP('faq',this)"><span class="ic">?</span> FAQ <span class="nb" id="faqBadge">0</span></div>
+    <div class="ni" onclick="showP('reviews',this)"><span class="ic">♡</span> Reviews <span class="nb" id="revBadge">0</span></div>
+    <div class="ns" style="margin-top:8px">Shop</div>
+    <div class="ni" onclick="showP('products',this)"><span class="ic">✿</span> Products <span class="nb" id="prodBadge">0</span></div>
+    <div class="ni" onclick="showP('categories',this)"><span class="ic">❋</span> Categories</div>
+    <div class="ns" style="margin-top:8px">Settings</div>
+    <div class="ni" onclick="showP('contact',this)"><span class="ic">✉</span> Contact &amp; Info</div>
+    <div class="ni" onclick="showP('announce',this)"><span class="ic">◉</span> Announcement Bar</div>
+  </nav>
+  <div class="sb-foot"><a href="alainah-couture.html" target="_blank">↗ View Live Site</a></div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="ta">
+      <button class="btn bo" onclick="exportData()">⬇ Export</button>
+      <button class="btn bo" onclick="importData()">⬆ Import</button>
+      <button class="btn br" onclick="saveAll()">✦ Save All</button>
+    </div>
+  </div>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(this)">
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="panel act" id="panel-dash">
+      <div class="stats">
+        <div class="sc"><div style="font-size:22px;margin-bottom:10px">✿</div><div class="sv" id="dProds">0</div><div class="sl">Products</div></div>
+        <div class="sc g"><div style="font-size:22px;margin-bottom:10px">♡</div><div class="sv" id="dRevs">0</div><div class="sl">Reviews</div></div>
+        <div class="sc s"><div style="font-size:22px;margin-bottom:10px">▶</div><div class="sv" id="dVids">0</div><div class="sl">Videos</div></div>
+        <div class="sc l"><div style="font-size:22px;margin-bottom:10px">◈</div><div class="sv" id="dLB">0</div><div class="sl">Lookbook</div></div>
+      </div>
+      <div class="blk">
+        <div class="bh"><h3>💾 Local Disk Storage</h3></div>
+        <div class="bb">
+          <!-- FILE NOT CONNECTED -->
+          <div id="storNoFile">
+            <p style="font-size:13px;color:rgba(26,26,26,.6);line-height:1.8;margin-bottom:16px">
+              Save your data as a real <strong>.json file on your computer</strong> (like your C: drive) — no browser storage limits. Your site reloads automatically after each save.
+            </p>
+            <button class="btn br" onclick="pickSaveFile()" style="width:100%;margin-bottom:10px">📁 Choose Save Location on Disk</button>
+            <p style="font-size:11px;color:rgba(26,26,26,.35);text-align:center">You'll pick where on your computer to save the file (e.g. Desktop or C:\)</p>
+          </div>
+          <!-- FILE CONNECTED -->
+          <div id="storFileInfo" style="display:none">
+            <div style="display:flex;align-items:center;gap:12px;background:var(--mid);padding:14px;border-radius:2px;margin-bottom:14px">
+              <div style="font-size:26px">📄</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:600;margin-bottom:2px" id="storFileName">—</div>
+                <div style="font-size:11px;color:rgba(26,26,26,.4)" id="storFilePath">No file selected</div>
+              </div>
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--sage);flex-shrink:0"></div>
+            </div>
+            <div class="stor-bar"><div class="stor-fill" id="storFill" style="width:0%"></div></div>
+            <div style="font-size:11px;color:rgba(26,26,26,.4);margin-top:6px;display:flex;justify-content:space-between">
+              <span id="storLbl">Calculating…</span>
+              <span id="storSavedAt" style="color:var(--sage)"></span>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px">
+              <button class="btn bo" onclick="pickSaveFile()" style="flex:1">🔄 Change File</button>
+              <button class="btn bo" onclick="disconnectFile()" style="flex:1;color:var(--rose)">✕ Disconnect</button>
+            </div>
+          </div>
+          <p style="font-size:11px;color:rgba(26,26,26,.3);margin-top:12px;line-height:1.6">
+            ⓘ Data also syncs to browser cache so the live site works without the file being open.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO & BANNERS -->
+    <div class="panel" id="panel-hero">
+      <div class="blk">
+        <div class="bh"><h3>Hero Section</h3></div>
+        <div class="bb">
+          <div class="gr2">
+            <div class="fg"><label>Eyebrow Text</label><input type="text" id="hEye" placeholder="New Collection 2025"></div>
+            <div class="fg"><label>Headline (use | for line breaks)</label><input type="text" id="hTitle" placeholder="Wear Your Story|Own the Moment"></div>
+            <div class="fg ff"><label>Sub-headline</label><textarea id="hBody"></textarea></div>
+          </div>
+          <div class="fg"><label>Hero Image (right side)</label>
+            <div class="uz" onclick="document.getElementById('hImgFile').click()" ondragover="dg(event,this)" ondragleave="rdg(this)" ondrop="dp(event,'hImg')">
+              <input type="file" id="hImgFile" accept="image/*" onchange="hf(this,'hImg')">
+              <span class="ui">🖼</span><div class="ut">Click or drag &amp; drop hero image</div>
+            </div>
+            <div id="hImgPrev" style="display:none;margin-top:8px"></div>
+          </div>
+          <button class="btn br" style="margin-top:16px" onclick="saveHero()">✦ Save Hero</button>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="bh"><h3>Banner Panels</h3></div>
+        <div class="bb">
+          <div class="ban-gr">
+            <div class="ban-p">
+              <h4>Banner 1</h4>
+              <div class="ban-pv" id="b1pv" style="background:linear-gradient(135deg,#b8a9d4,#e8607a)"><div class="ban-pv-ov"></div><div class="ban-pv-txt"><div class="ban-pv-lbl" id="b1pvl">Exclusive Drop</div><div class="ban-pv-title" id="b1pvt">Eid al-Adha Collection</div></div></div>
+              <div class="fg"><label>Label</label><input type="text" id="b1lbl" placeholder="Exclusive Drop" oninput="upbp()"></div>
+              <div class="fg"><label>Title</label><input type="text" id="b1title" placeholder="Eid al-Adha Collection" oninput="upbp()"></div>
+              <div class="fg"><label>Background Image</label>
+                <div class="uz" onclick="document.getElementById('b1f').click()" ondragover="dg(event,this)" ondragleave="rdg(this)" ondrop="dp(event,'b1Img')">
+                  <input type="file" id="b1f" accept="image/*" onchange="hf(this,'b1Img')">
+                  <span class="ui">📷</span><div class="ut">Upload banner 1 image</div>
+                </div>
+                <div id="b1ImgPrev" style="display:none;margin-top:8px"></div>
+              </div>
+            </div>
+            <div class="ban-p">
+              <h4>Banner 2</h4>
+              <div class="ban-pv" id="b2pv" style="background:linear-gradient(135deg,#8fb89a,#c9a84c)"><div class="ban-pv-ov"></div><div class="ban-pv-txt"><div class="ban-pv-lbl" id="b2pvl">Up to 30% off</div><div class="ban-pv-title" id="b2pvt">Mid-Season Sale</div></div></div>
+              <div class="fg"><label>Label</label><input type="text" id="b2lbl" placeholder="Up to 30% off" oninput="upbp()"></div>
+              <div class="fg"><label>Title</label><input type="text" id="b2title" placeholder="Mid-Season Sale" oninput="upbp()"></div>
+              <div class="fg"><label>Background Image</label>
+                <div class="uz" onclick="document.getElementById('b2f').click()" ondragover="dg(event,this)" ondragleave="rdg(this)" ondrop="dp(event,'b2Img')">
+                  <input type="file" id="b2f" accept="image/*" onchange="hf(this,'b2Img')">
+                  <span class="ui">📷</span><div class="ut">Upload banner 2 image</div>
+                </div>
+                <div id="b2ImgPrev" style="display:none;margin-top:8px"></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn br" style="margin-top:18px" onclick="saveBanners()">✦ Save Banners</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY IMAGES -->
+    <div class="panel" id="panel-catimg">
+      <div class="blk">
+        <div class="bh"><h3>Category Photos</h3><span style="font-size:12px;color:rgba(26,26,26,.4)">Upload photos for homepage category cards</span></div>
+        <div class="bb">
+          <div class="cig" id="catImgGrid"></div>
+          <button class="btn br" style="margin-top:20px" onclick="saveAll();toast('Category photos saved ✦')">✦ Save Photos</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTIONS -->
+    <div class="panel" id="panel-sections">
+      <div class="blk">
+        <div class="bh"><h3>Manage Sections</h3></div>
+        <div id="secList"></div>
+      </div>
+      <button class="btn br" style="margin-top:4px" onclick="saveSecs()">✦ Save Sections</button>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="panel" id="panel-products">
+      <div class="blk">
+        <div class="bh"><h3 id="pFormTitle">Add Product</h3></div>
+        <div class="bb">
+          <div class="gr2">
+            <div class="fg"><label>Product Name</label><input type="text" id="pName" placeholder="Gold Thread Anarkali"></div>
+            <div class="fg"><label>Category</label>
+              <select id="pCat">
+                <option>Anarkali</option><option>Saree</option><option>Kameez</option>
+                <option>Bridal</option><option>Lehenga</option><option>Eid Collection</option>
+                <option>Pohela Boishakh Collection</option><option>New Arrivals</option><option>On Sale</option>
+              </select>
+            </div>
+            <div class="fg"><label>Price (৳)</label><input type="number" id="pPrice" placeholder="3490"></div>
+            <div class="fg"><label>Original Price (if on sale)</label><input type="number" id="pOrig" placeholder="Leave blank if not on sale"></div>
+            <div class="fg"><label>Badge</label><select id="pBadge"><option value="">None</option><option value="new">New</option><option value="sale">Sale</option><option value="limited">Limited</option></select></div>
+            <div class="fg"><label>Gradient</label><select id="pGrad"><option value="lc-1">Rose × Gold</option><option value="lc-2">Lavender × Sage</option><option value="lc-3">Sage × Blush</option><option value="lc-4">Gold × Rose</option><option value="lc-5">Blush × Lavender</option><option value="lc-7">Rose × Lavender</option><option value="lc-8">Gold × Sage</option></select></div>
+            <div class="fg ff"><label>Product Details / Description</label><textarea id="pDesc" placeholder="Describe fabric, design, occasion — shown in product popup on your store" style="min-height:80px"></textarea></div>
+          </div>
+          <div class="fg"><label>Colours</label>
+            <div class="cpal" id="cpal">
+              <div class="csw on" style="background:#e8607a" data-c="#e8607a" onclick="tc(this)"></div>
+              <div class="csw" style="background:#b8a9d4" data-c="#b8a9d4" onclick="tc(this)"></div>
+              <div class="csw" style="background:#8fb89a" data-c="#8fb89a" onclick="tc(this)"></div>
+              <div class="csw" style="background:#c9a84c" data-c="#c9a84c" onclick="tc(this)"></div>
+              <div class="csw" style="background:#f4c5ce" data-c="#f4c5ce" onclick="tc(this)"></div>
+              <div class="csw" style="background:#e8ddd0" data-c="#e8ddd0" onclick="tc(this)"></div>
+              <div class="csw" style="background:#1a1a1a" data-c="#1a1a1a" onclick="tc(this)"></div>
+              <div class="csw" style="background:#fff;border:1px solid #ccc" data-c="#ffffff" onclick="tc(this)"></div>
+              <div class="csw" style="background:#4a90d9" data-c="#4a90d9" onclick="tc(this)"></div>
+            </div>
+          </div>
+          <div class="fg" style="margin-top:14px"><label>Product Image</label>
+            <input type="text" id="pImgUrl" placeholder="Or paste image URL (https://…)" style="margin-bottom:8px">
+            <div class="uz" onclick="document.getElementById('pImgFile').click()" ondragover="dg(event,this)" ondragleave="rdg(this)" ondrop="dp(event,'pImg')">
+              <input type="file" id="pImgFile" accept="image/*" onchange="hf(this,'pImg')">
+              <span class="ui">📁</span><div class="ut">Click or drag &amp; drop product image (JPG, PNG, WebP)</div>
+            </div>
+            <div id="pImgPrev" style="display:none;margin-top:8px"></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:18px">
+            <button class="btn br" id="pSaveBtn" onclick="saveProd()">✦ Add Product</button>
+            <button class="btn bo" id="pCancelBtn" onclick="cancelProd()" style="display:none">Cancel Edit</button>
+          </div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="bh"><h3>All Products</h3>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="nb" id="prodCountBadge">0</span>
+            <input type="text" id="prodSearch" placeholder="Search…" oninput="renderPT()" style="border:1px solid var(--bd);padding:6px 11px;font-family:'Jost',sans-serif;font-size:12px;outline:none;width:170px">
+          </div>
+        </div>
+        <div class="twrap"><table><thead><tr><th>Image</th><th>Product</th><th>Price</th><th>Badge</th><th>Actions</th></tr></thead><tbody id="pTBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="panel" id="panel-categories">
+      <div class="blk">
+        <div class="bh"><h3 id="catFT">Add Category</h3></div>
+        <div class="bb">
+          <div class="gr2">
+            <div class="fg"><label>Category Name</label><input type="text" id="cName" placeholder="Eid Collection"></div>
+            <div class="fg"><label>Count Label</label><input type="text" id="cCount" placeholder="48 pieces"></div>
+            <div class="fg"><label>Symbol / Icon</label><input type="text" id="cIcon" placeholder="✿ ♡ ◈ ✦ ❋"></div>
+            <div class="fg"><label>Colour</label><select id="cColor"><option value="cc1">Rose × Gold</option><option value="cc2">Lavender × Sage</option><option value="cc3">Sage × Blush</option><option value="cc4">Blush × Lavender</option><option value="cc5">Gold × Rose</option></select></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:14px">
+            <button class="btn br" id="cSaveBtn" onclick="saveCat()">✦ Add Category</button>
+            <button class="btn bo" id="cCancelBtn" onclick="cancelCat()" style="display:none">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="bh"><h3>All Categories</h3><span class="nb" id="catCountBadge">0</span></div>
+        <div class="twrap"><table><thead><tr><th>Name</th><th>Count</th><th>Photo</th><th>Actions</th></tr></thead><tbody id="cTBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="panel" id="panel-faq">
+      <div class="blk">
+        <div class="bh"><h3 id="faqFT">Add FAQ</h3><span style="font-size:12px;color:rgba(26,26,26,.4)">Shown in FAQ section on homepage</span></div>
+        <div class="bb">
+          <div class="fg"><label>Question</label><input type="text" id="faqQ" placeholder="e.g. How long does delivery take?"></div>
+          <div class="fg"><label>Answer</label><textarea id="faqA" placeholder="Write a clear, helpful answer…" style="min-height:90px"></textarea></div>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+            <button class="btn br" id="faqSBtn" onclick="saveFAQ()">✦ Add FAQ</button>
+            <button class="btn bo" id="faqCBtn" onclick="cancelFAQ()" style="display:none">Cancel Edit</button>
+            <button class="btn bo" onclick="resetFAQs()">Reset to Defaults</button>
+          </div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="bh"><h3>All FAQs</h3><span class="nb" id="faqCountBadge">0</span></div>
+        <div id="faqList"><div class="empty-st"><div class="ei" style="font-size:32px">?</div><p>No custom FAQs yet.<br><small>Default FAQs show on site automatically.</small></p></div></div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="panel" id="panel-reviews">
+      <div class="blk">
+        <div class="bh"><h3>Add Review</h3></div>
+        <div class="bb">
+          <div class="gr2">
+            <div class="fg"><label>Customer Name</label><input type="text" id="rName" placeholder="Fatima Begum"></div>
+            <div class="fg"><label>Location</label><input type="text" id="rLoc" placeholder="Dhaka"></div>
+            <div class="fg"><label>Stars</label><select id="rStars"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option></select></div>
+            <div class="fg"><label>Avatar</label><select id="rAv"><option value="av1">Rose</option><option value="av2">Lavender</option><option value="av3">Gold</option><option value="av4">Sage</option><option value="av5">Blush</option></select></div>
+            <div class="fg ff"><label>Review Text</label><textarea id="rText" placeholder="The quality is outstanding…"></textarea></div>
+            <div class="fg"><label>Status</label><select id="rStatus"><option value="published">Published</option><option value="hidden">Hidden</option></select></div>
+          </div>
+          <button class="btn br" style="margin-top:14px" onclick="addRev()">✦ Add Review</button>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="bh"><h3>All Reviews</h3><span class="nb" id="revCountBadge">0</span></div>
+        <div id="revList"><div class="empty-st"><div class="ei">♡</div><p>No reviews yet.</p></div></div>
+      </div>
+    </div>
+
+    <!-- LOOKBOOK -->
+    <div class="panel" id="panel-lookbook">
+      <div class="blk">
+        <div class="bh"><h3>Add Lookbook Image</h3></div>
+        <div class="bb">
+          <div class="gr2">
+            <div class="fg"><label>Caption</label><input type="text" id="lbCap" placeholder="Summer Elegance 2025"></div>
+            <div class="fg"><label>Tag / Theme</label><input type="text" id="lbTag" placeholder="Editorial · Eid · Wedding"></div>
+          </div>
+          <div class="fg" style="margin-top:12px"><label>Image URL (optional)</label><input type="text" id="lbUrl" placeholder="https://… or leave blank to upload" style="margin-bottom:8px">
+            <div class="uz" onclick="document.getElementById('lbFile').click()" ondragover="dg(event,this)" ondragleave="rdg(this)" ondrop="dp(event,'lbImg')">
+              <input type="file" id="lbFile" accept="image/*" onchange="hf(this,'lbImg')">
+              <span class="ui">📷</span><div class="ut">Click or drag &amp; drop lookbook photo (portrait ratio recommended)</div>
+            </div>
+            <div id="lbImgPrev" style="display:none;margin-top:8px"></div>
+          </div>
+          <button class="btn br" style="margin-top:14px" onclick="addLB()">✦ Add to Lookbook</button>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="bh"><h3>Lookbook Gallery</h3><span class="nb" id="lbCountBadge">0</span></div>
+        <div id="lbList"><div class="empty-st"><div class="ei">◈</div><p>No lookbook images yet.</p></div></div>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="panel" id="panel-videos">
+      <div class="blk">
+        <div class="bh"><h3>Add Video</h3></div>
+        <div class="bb">
+          <div class="gr2">
+            <div class="fg"><label>Title</label><input type="text" id="vTitle" placeholder="Eid Collection Showcase"></div>
+            <div class="fg"><label>Video URL</label><input type="text" id="vUrl" placeholder="https://youtube.com/watch?v=…"><div class="hint">YouTube, Vimeo, or direct .mp4 link</div></div>
+          </div>
+          <div class="fg" style="margin-top:12px"><label>Thumbnail (auto-detected for YouTube)</label>
+            <div class="uz" onclick="document.getElementById('vThFile').click()" ondragover="dg(event,this)" ondragleave="rdg(this)" ondrop="dp(event,'vTh')">
+              <input type="file" id="vThFile" accept="image/*" onchange="hf(this,'vTh')">
+              <span class="ui">🖼</span><div class="ut">Click or drag &amp; drop thumbnail</div>
+            </div>
+            <div id="vThPrev" style="display:none;margin-top:8px"></div>
+          </div>
+          <button class="btn br" style="margin-top:14px" onclick="addVid()">✦ Add Video</button>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="bh"><h3>All Videos</h3><span class="nb" id="vidCountBadge">0</span></div>
+        <div id="vidList"><div class="empty-st"><div class="ei">▶</div><p>No videos yet.</p></div></div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="panel" id="panel-contact">
+      <div class="blk">
+        <div class="bh"><h3>Contact &amp; Social</h3></div>
+        <div class="bb">
+          <div class="gr2">
+            <div class="fg"><label>Phone Number</label><input type="text" id="ctPhone" placeholder="+880 1XXX XXXXXX"></div>
+            <div class="fg"><label>Email</label><input type="email" id="ctEmail" placeholder="hello@alainah.com"></div>
+            <div class="fg"><label>Store Address</label><input type="text" id="ctAddr" placeholder="Banani, Dhaka"></div>
+            <div class="fg"><label>Facebook Page URL</label><input type="text" id="ctFb" placeholder="https://facebook.com/alainahcouture"></div>
+            <div class="fg"><label>Instagram Profile URL</label><input type="text" id="ctIg" placeholder="https://instagram.com/alainahcouture"></div>
+            <div class="fg"><label>WhatsApp Number (digits only, with country code)</label><input type="text" id="ctWA" placeholder="8801700000000"></div>
+            <div class="fg ff"><label>About / Footer Description</label><textarea id="ctAbout" placeholder="Crafted for the modern woman…"></textarea></div>
+          </div>
+          <button class="btn br" style="margin-top:14px" onclick="saveCt()">✦ Save Contact Info</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="panel" id="panel-announce">
+      <div class="blk">
+        <div class="bh"><h3>Announcement Bar</h3></div>
+        <div class="bb">
+          <div class="fg"><label>Announcement Text</label><input type="text" id="annText" placeholder="Free shipping over ৳3,000 · New arrivals every Friday"><div class="hint">Use · to separate items</div></div>
+          <div class="fg" style="margin-top:12px"><label>Show Bar</label><label class="tog" style="margin-top:6px"><input type="checkbox" id="annShow" checked><span class="tsl"></span></label></div>
+          <button class="btn br" style="margin-top:18px" onclick="saveAnn()">✦ Save</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"><div class="tdot"></div><span id="toastMsg"></span></div>
+
+<script>
+const KEY='ac_cms';
+const PASS='alainah2025';
+const FAQ_DEFS=[
+  {q:'How long does delivery take?',a:'Inside Dhaka: 1–2 business days. Outside Dhaka: 3–5 business days. Confirmation call before dispatch.'},
+  {q:'Can I get custom stitching?',a:'Yes! Write measurements in order notes or WhatsApp us. Adds 1–2 days to processing.'},
+  {q:'What payment methods?',a:'bKash, Nagad, Rocket, Cash on Delivery. Advance payment confirms your order instantly.'},
+  {q:'Return policy?',a:'Returns within 7 days if unused with tags. Custom-stitched items non-returnable unless defective.'},
+  {q:'How do I find my size?',a:'See Size Guide in footer. When between sizes, size up. Use custom stitching for perfect fit.'},
+  {q:'Do you ship outside Bangladesh?',a:'All 64 districts. ৳60 inside Dhaka, ৳120 outside Dhaka.'},
+  {q:'How to track order?',a:'We contact you via phone or WhatsApp with tracking after dispatch.'},
+  {q:'Are colours accurate?',a:'We do our best. WhatsApp us for extra photos before ordering.'},
+];
+const SEC_DEFS=[
+  {key:'categories',name:'Collections Grid',icon:'❋'},
+  {key:'featured',name:'Featured Products',icon:'✿'},
+  {key:'banner',name:'Banner Panels',icon:'◉'},
+  {key:'lookbook',name:'Lookbook',icon:'◈'},
+  {key:'testimonials',name:'Testimonials',icon:'♡'},
+  {key:'newsletter',name:'Newsletter',icon:'✉'},
+];
+let cms={
+  announce:{text:'Free shipping over ৳3,000 · New Eid Collection available',show:true},
+  hero:{eyebrow:'',title:'',body:'',img:''},
+  banner:{b1label:'Exclusive Drop',b1title:'Eid al-Adha Collection',b2label:'Up to 30% off',b2title:'Mid-Season Sale',b1img:'',b2img:''},
+  sections:{categories:true,featured:true,banner:true,lookbook:true,testimonials:true,newsletter:true},
+  categories:[
+    {id:1,name:'Anarkali',count:'',icon:'✿',color:'cc1',img:''},
+    {id:2,name:'Saree',count:'',icon:'◈',color:'cc2',img:''},
+    {id:3,name:'Kameez',count:'',icon:'♡',color:'cc3',img:''},
+    {id:4,name:'Bridal',count:'',icon:'❋',color:'cc4',img:''},
+    {id:5,name:'Lehenga',count:'',icon:'✦',color:'cc5',img:''},
+    {id:6,name:'Eid Collection',count:'',icon:'☽',color:'cc1',img:''},
+    {id:7,name:'Pohela Boishakh Collection',count:'',icon:'✵',color:'cc2',img:''}
+  ],
+  products:[
+    {id:101,name:'Rose Silk Kameez',category:'Kameez',price:3490,original:0,badge:'new',gradient:'lc-1',colors:['#e8607a'],img:'',desc:'Elegant silk kameez with delicate embroidery.'},
+    {id:102,name:'Lavender Anarkali',category:'Anarkali',price:4290,original:0,badge:'new',gradient:'lc-2',colors:['#b8a9d4'],img:'',desc:'Flowing anarkali in soothing lavender tones.'},
+    {id:103,name:'Embroidered Eid Set',category:'Eid Collection',price:6490,original:0,badge:'limited',gradient:'lc-7',colors:['#c9a84c','#e8607a'],img:'',desc:'Luxurious embroidered piece for Eid.'},
+  ],
+  reviews:[
+    {id:201,name:'Fatima Begum',location:'Dhaka',stars:5,avatar:'av1',text:'The fabric quality is outstanding! My Eid dress arrived perfectly packaged.',status:'published'},
+    {id:202,name:'Nadia Islam',location:'Chittagong',stars:5,avatar:'av2',text:'Alainah Couture is my go-to brand. Beautiful designs and fast delivery.',status:'published'},
+  ],
+  videos:[],lookbook:[],faqs:[],
+  contact:{phone:'',email:'',address:'',fb:'',ig:'',wa:'',about:''}
+};
+let tmp={};
+let eProdId=null,eCatId=null,eFaqIdx=null;
+
+document.getElementById('passInp').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+
+// ═══════════════════════════════════════
+// DISK FILE STORAGE SYSTEM
+// Saves to a real file on the user's PC
+// Also syncs to localStorage so the live
+// site can always read the data.
+// ═══════════════════════════════════════
+const IDB_DB = 'ac_admin_db';
+const IDB_STORE = 'fileHandles';
+const IDB_KEY = 'cmsFileHandle';
+
+let fileHandle = null; // The File System Access API handle
+
+// ── Open IndexedDB to persist file handle ──
+function openIDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open(IDB_DB, 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore(IDB_STORE);
+    req.onsuccess = e => res(e.target.result);
+    req.onerror = () => rej();
+  });
+}
+async function saveHandleToIDB(handle) {
+  try { const db = await openIDB(); const tx = db.transaction(IDB_STORE,'readwrite'); tx.objectStore(IDB_STORE).put(handle, IDB_KEY); } catch(e){}
+}
+async function loadHandleFromIDB() {
+  try { const db = await openIDB(); return await new Promise((res,rej) => { const req = db.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(IDB_KEY); req.onsuccess = e => res(e.target.result||null); req.onerror = () => res(null); }); } catch(e){ return null; }
+}
+async function clearHandleFromIDB() {
+  try { const db = await openIDB(); db.transaction(IDB_STORE,'readwrite').objectStore(IDB_STORE).delete(IDB_KEY); } catch(e){}
+}
+
+// ── Pick / create a save file on disk ──
+async function pickSaveFile() {
+  if (!('showSaveFilePicker' in window)) {
+    toast('Your browser does not support File System Access. Use Chrome or Edge.');
+    return;
+  }
+  try {
+    const handle = await window.showSaveFilePicker({
+      suggestedName: 'alainah-cms.json',
+      types: [{ description: 'JSON Data File', accept: { 'application/json': ['.json'] } }],
+      startIn: 'desktop'
+    });
+    fileHandle = handle;
+    await saveHandleToIDB(handle);
+    await writeToDisk();
+    updStorUI();
+    toast('✦ File saved to disk! Future saves go here automatically.');
+  } catch(e) {
+    if (e.name !== 'AbortError') toast('Could not access file: ' + e.message);
+  }
+}
+
+// ── Write JSON data to the picked file ──
+async function writeToDisk() {
+  if (!fileHandle) return false;
+  try {
+    const perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+    if (perm !== 'granted') {
+      const req = await fileHandle.requestPermission({ mode: 'readwrite' });
+      if (req !== 'granted') { toast('Permission denied — please pick file again.'); fileHandle = null; await clearHandleFromIDB(); updStorUI(); return false; }
+    }
+    const writable = await fileHandle.createWritable();
+    await writable.write(JSON.stringify(cms, null, 2));
+    await writable.close();
+    return true;
+  } catch(e) {
+    if (e.name === 'NotAllowedError') { toast('File permission lost. Please reconnect.'); fileHandle = null; await clearHandleFromIDB(); updStorUI(); }
+    else toast('Disk write error: ' + e.message);
+    return false;
+  }
+}
+
+// ── Read JSON data from the picked file ──
+async function readFromDisk() {
+  if (!fileHandle) return null;
+  try {
+    const perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+    if (perm !== 'granted') return null; // Can't read without user gesture
+    const file = await fileHandle.getFile();
+    const text = await file.text();
+    return JSON.parse(text);
+  } catch(e) { return null; }
+}
+
+// ── Disconnect file ──
+async function disconnectFile() {
+  if (!confirm('Disconnect disk file? Data will still be in browser cache.')) return;
+  fileHandle = null;
+  await clearHandleFromIDB();
+  updStorUI();
+  toast('Disconnected from disk file.');
+}
+
+// ── LOAD (reads from disk if possible, else localStorage) ──
+async function load() {
+  // Try to restore saved file handle
+  const savedHandle = await loadHandleFromIDB();
+  let diskData = null;
+  if (savedHandle) {
+    fileHandle = savedHandle;
+    diskData = await readFromDisk();
+  }
+  const raw = diskData || (() => { try { return JSON.parse(localStorage.getItem(KEY)||'{}'); } catch(e){ return {}; } })();
+  const d = raw;
+  if(d.announce) cms.announce=Object.assign({},cms.announce,d.announce);
+  if(d.hero)     cms.hero=Object.assign({},cms.hero,d.hero);
+  if(d.banner)   cms.banner=Object.assign({},cms.banner,d.banner);
+  if(d.sections) cms.sections=Object.assign({},cms.sections,d.sections);
+  if(d.contact)  cms.contact=Object.assign({},cms.contact,d.contact);
+  if(Array.isArray(d.categories)&&d.categories.length) cms.categories=d.categories;
+  if(Array.isArray(d.products)&&d.products.length)     cms.products=d.products;
+  if(Array.isArray(d.reviews)&&d.reviews.length)       cms.reviews=d.reviews;
+  if(Array.isArray(d.videos))   cms.videos=d.videos;
+  if(Array.isArray(d.lookbook)) cms.lookbook=d.lookbook;
+  if(Array.isArray(d.faqs))     cms.faqs=d.faqs;
+}
+
+// ── SAVE ALL (writes to disk AND localStorage) ──
+async function saveAll() {
+  // Always write to localStorage so the live site can read it
+  try { localStorage.setItem(KEY, JSON.stringify(cms)); } catch(e) {
+    if (e.name === 'QuotaExceededError') toast('⚠ Browser cache full — connect a disk file to save without limits!');
+  }
+  // Also write to disk if connected
+  if (fileHandle) {
+    const ok = await writeToDisk();
+    if (ok) {
+      updStorUI();
+      const now = new Date(); const t = now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      const lbl = document.getElementById('storSavedAt'); if(lbl) lbl.textContent = 'Saved at ' + t;
+      toast('✦ Saved to disk — reload your site to see changes');
+      return;
+    }
+  }
+  toast('Saved ✦ — reload your site to see changes');
+  updStor();
+}
+
+// ── UPDATE STORAGE BAR ──
+function updStor() {
+  try {
+    const d = localStorage.getItem(KEY)||'';
+    const kb = (new Blob([d]).size/1024).toFixed(1);
+    const p = Math.min(100,(kb/5000)*100);
+    const f = document.getElementById('storFill');
+    const l = document.getElementById('storLbl');
+    if(f){ f.style.width=p+'%'; f.style.background=p>80?'var(--rose)':p>60?'var(--gold)':'var(--sage)'; }
+    if(l) l.textContent = `Browser cache: ~${kb} KB used`;
+  } catch(e) {}
+}
+function updStorUI() {
+  const noFile = document.getElementById('storNoFile');
+  const fileInfo = document.getElementById('storFileInfo');
+  const fileName = document.getElementById('storFileName');
+  const filePath = document.getElementById('storFilePath');
+  if (!fileHandle) {
+    if(noFile) noFile.style.display='';
+    if(fileInfo) fileInfo.style.display='none';
+  } else {
+    if(noFile) noFile.style.display='none';
+    if(fileInfo) fileInfo.style.display='';
+    if(fileName) fileName.textContent = fileHandle.name || 'alainah-cms.json';
+    if(filePath) filePath.textContent = '📁 Connected to local disk file';
+    // Show file size
+    fileHandle.getFile().then(f => {
+      const kb = (f.size/1024).toFixed(1);
+      const p = Math.min(100,(f.size/(10*1024*1024))*100); // 10MB max shown
+      const fill = document.getElementById('storFill');
+      const lbl = document.getElementById('storLbl');
+      if(fill){ fill.style.width=p+'%'; fill.style.background=p>80?'var(--rose)':p>60?'var(--gold)':'var(--sage)'; }
+      if(lbl) lbl.textContent = `File size: ${kb} KB — No practical limit ✦`;
+    }).catch(()=>updStor());
+  }
+  updStor();
+}
+function updBadges(){
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  s('prodBadge',cms.products.length);s('prodCountBadge',cms.products.length);
+  s('revBadge',cms.reviews.length);s('revCountBadge',cms.reviews.length);
+  s('vidBadge',(cms.videos||[]).length);s('vidCountBadge',(cms.videos||[]).length);
+  s('lbBadge',(cms.lookbook||[]).length);s('lbCountBadge',(cms.lookbook||[]).length);
+  s('faqBadge',(cms.faqs||[]).length);s('faqCountBadge',(cms.faqs||[]).length);
+  s('catCountBadge',cms.categories.length);
+  s('dProds',cms.products.length);s('dRevs',cms.reviews.filter(r=>r.status==='published').length);
+  s('dVids',(cms.videos||[]).length);s('dLB',(cms.lookbook||[]).length);
+}
+
+// IMAGE HANDLING
+function dg(e,z){e.preventDefault();z.classList.add('drag');}
+function rdg(z){z.classList.remove('drag');}
+function dp(e,key){e.preventDefault();e.currentTarget.classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))ri(f,key);else toast('Please drop an image file');}
+function hf(inp,key){const f=inp.files[0];if(f)ri(f,key);}
+function ri(file,key){
+  if(file.size>2*1024*1024)toast('⚠ Large image ('+Math.round(file.size/1024)+'KB). Consider compressing first.');
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxW=900;const scale=img.width>maxW?maxW/img.width:1;
+      const cv=document.createElement('canvas');cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      const comp=cv.toDataURL('image/jpeg',0.82);tmp[key]=comp;showPrev(key,comp);
+      toast('Image loaded — click Save to apply ✦');
+    };img.src=e.target.result;
+  };reader.readAsDataURL(file);
+}
+const PREV_IDS={hImg:'hImgPrev',b1Img:'b1ImgPrev',b2Img:'b2ImgPrev',pImg:'pImgPrev',lbImg:'lbImgPrev',vTh:'vThPrev'};
+function showPrev(key,src){const el=document.getElementById(PREV_IDS[key]);if(!el)return;el.style.display='block';el.innerHTML=`<div class="ip"><img src="${src}"><button class="rm" onclick="clrPrev('${key}')">✕</button></div>`;}
+function clrPrev(key){tmp[key]='';const el=document.getElementById(PREV_IDS[key]);if(el){el.style.display='none';el.innerHTML='';}}
+
+// PANEL NAVIGATION
+const TITLES={dash:'Dashboard',hero:'Hero & Banners',catimg:'Category Photos',sections:'Sections',products:'Products',categories:'Categories',faq:'FAQ Manager',reviews:'Reviews',lookbook:'Lookbook',videos:'Videos',contact:'Contact & Info',announce:'Announcement Bar'};
+function showP(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));
+  const p=document.getElementById('panel-'+id);if(p)p.classList.add('act');
+  if(el)el.classList.add('act');
+  document.getElementById('pageTitle').textContent=TITLES[id]||id;
+  if(id==='catimg')renderCatImgGrid();
+  if(id==='sections')renderSecs();
+  if(id==='faq')renderFAQList();
+  if(id==='products'){syncPCat();}
+}
+
+// HERO
+function fillHero(){
+  const h=cms.hero;
+  if(h.eyebrow)document.getElementById('hEye').value=h.eyebrow;
+  if(h.title)document.getElementById('hTitle').value=h.title;
+  if(h.body)document.getElementById('hBody').value=h.body;
+  if(h.img){showPrev('hImg',h.img);}
+  const b=cms.banner;
+  document.getElementById('b1lbl').value=b.b1label||'';document.getElementById('b1title').value=b.b1title||'';
+  document.getElementById('b2lbl').value=b.b2label||'';document.getElementById('b2title').value=b.b2title||'';
+  if(b.b1img)showPrev('b1Img',b.b1img);if(b.b2img)showPrev('b2Img',b.b2img);
+  const a=cms.announce;
+  document.getElementById('annText').value=a.text||'';document.getElementById('annShow').checked=a.show!==false;
+}
+function saveHero(){
+  cms.hero.eyebrow=document.getElementById('hEye').value;
+  cms.hero.title=document.getElementById('hTitle').value;
+  cms.hero.body=document.getElementById('hBody').value;
+  if(tmp.hImg){cms.hero.img=tmp.hImg;tmp.hImg='';}
+  saveAll();toast('Hero saved ✦');
+}
+function saveBanners(){
+  cms.banner.b1label=document.getElementById('b1lbl').value;cms.banner.b1title=document.getElementById('b1title').value;
+  cms.banner.b2label=document.getElementById('b2lbl').value;cms.banner.b2title=document.getElementById('b2title').value;
+  if(tmp.b1Img){cms.banner.b1img=tmp.b1Img;tmp.b1Img='';}if(tmp.b2Img){cms.banner.b2img=tmp.b2Img;tmp.b2Img='';}
+  saveAll();toast('Banners saved ✦');
+}
+function upbp(){
+  ['1','2'].forEach(n=>{const l=document.getElementById('b'+n+'pvl');const t=document.getElementById('b'+n+'pvt');if(l)l.textContent=document.getElementById('b'+n+'lbl').value;if(t)t.textContent=document.getElementById('b'+n+'title').value;});
+}
+
+// SECTIONS
+function renderSecs(){
+  document.getElementById('secList').innerHTML=SEC_DEFS.map(s=>`<div class="sec-row"><div class="sec-l"><div class="sec-ic">${s.icon}</div><div><div style="font-size:13px;font-weight:500">${s.name}</div></div></div><label class="tog"><input type="checkbox" id="sec-${s.key}" ${cms.sections[s.key]!==false?'checked':''}><span class="tsl"></span></label></div>`).join('');
+}
+function saveSecs(){SEC_DEFS.forEach(s=>{cms.sections[s.key]=document.getElementById('sec-'+s.key)?.checked!==false;});saveAll();toast('Sections saved ✦');}
+
+// PRODUCTS
+function syncPCat(){
+  const sel=document.getElementById('pCat');if(!sel)return;
+  const fixed=['Anarkali','Saree','Kameez','Bridal','Lehenga','Eid Collection','Pohela Boishakh Collection','New Arrivals','On Sale'];
+  const extra=cms.categories.map(c=>c.name).filter(n=>!fixed.includes(n));
+  const all=[...fixed,...extra];const cur=sel.value;
+  sel.innerHTML=all.map(c=>`<option value="${c}"${c===cur?' selected':''}>${c}</option>`).join('');
+}
+function tc(el){const s=document.querySelectorAll('#cpal .csw.on');if(el.classList.contains('on'))el.classList.remove('on');else if(s.length<5)el.classList.add('on');}
+function saveProd(){
+  const name=(document.getElementById('pName').value||'').trim();const price=parseInt(document.getElementById('pPrice').value)||0;
+  if(!name||!price){toast('Please enter product name and price');return;}
+  const colors=[...document.querySelectorAll('#cpal .csw.on')].map(e=>e.dataset.c);
+  const img=tmp.pImg||document.getElementById('pImgUrl').value.trim();
+  const obj={name,price,original:parseInt(document.getElementById('pOrig').value)||0,category:document.getElementById('pCat').value,badge:document.getElementById('pBadge').value,gradient:document.getElementById('pGrad').value,desc:(document.getElementById('pDesc').value||'').trim(),colors:colors.length?colors:['#e8607a'],img};
+  if(eProdId!==null){const i=cms.products.findIndex(p=>p.id===eProdId);if(i>-1)cms.products[i]=Object.assign({},cms.products[i],obj);toast('Product updated ✦');cancelProd();}
+  else{obj.id=Date.now();cms.products.push(obj);toast('Product added ✦');resetPF();}
+  tmp.pImg='';saveAll();renderPT();updBadges();
+}
+function editProd(id){
+  const p=cms.products.find(x=>x.id===id);if(!p)return;eProdId=id;
+  document.getElementById('pName').value=p.name;document.getElementById('pPrice').value=p.price;
+  document.getElementById('pOrig').value=p.original||'';document.getElementById('pCat').value=p.category;
+  document.getElementById('pBadge').value=p.badge||'';document.getElementById('pGrad').value=p.gradient||'lc-1';
+  document.getElementById('pDesc').value=p.desc||'';document.getElementById('pImgUrl').value=p.img&&!p.img.startsWith('data:')?p.img:'';
+  if(p.img)showPrev('pImg',p.img);
+  document.querySelectorAll('#cpal .csw').forEach(el=>{el.classList.remove('on');if(p.colors&&p.colors.includes(el.dataset.c))el.classList.add('on');});
+  document.getElementById('pFormTitle').textContent='Edit Product';document.getElementById('pSaveBtn').textContent='✦ Save Changes';document.getElementById('pCancelBtn').style.display='inline-block';
+  showP('products',document.querySelector('.ni:has(.ic)'));
+}
+function delProd(id){if(!confirm('Delete this product?'))return;cms.products=cms.products.filter(p=>p.id!==id);saveAll();renderPT();updBadges();toast('Deleted');}
+function cancelProd(){eProdId=null;resetPF();document.getElementById('pFormTitle').textContent='Add Product';document.getElementById('pSaveBtn').textContent='✦ Add Product';document.getElementById('pCancelBtn').style.display='none';}
+function resetPF(){['pName','pPrice','pOrig','pImgUrl','pDesc'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('pBadge').value='';document.getElementById('pGrad').value='lc-1';tmp.pImg='';const pp=document.getElementById('pImgPrev');if(pp){pp.style.display='none';pp.innerHTML='';}document.querySelectorAll('#cpal .csw').forEach((el,i)=>{el.classList.remove('on');if(i===0)el.classList.add('on');});}
+function renderPT(){
+  const q=(document.getElementById('prodSearch')?.value||'').toLowerCase();
+  const list=cms.products.filter(p=>!q||p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q));
+  const tb=document.getElementById('pTBody');
+  if(!list.length){tb.innerHTML='<tr><td colspan="5"><div class="empty-st"><div class="ei">✿</div><p>No products yet.</p></div></td></tr>';return;}
+  tb.innerHTML=list.map(p=>`<tr>
+    <td>${p.img?`<img class="ti" src="${p.img}" onerror="this.parentNode.innerHTML='<div class=tp>📦</div>'">`:`<div class="tp">${p.gradient?'✿':'📦'}</div>`}</td>
+    <td><div class="tn">${p.name}</div><div class="tsc">${p.category}</div>${p.desc?`<div style="font-size:11px;color:rgba(26,26,26,.4);margin-top:2px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.desc}</div>`:''}</td>
+    <td class="tp2">৳${p.price.toLocaleString('en-IN')}${p.original?`<br><span style="font-size:12px;color:rgba(26,26,26,.35);text-decoration:line-through">৳${p.original.toLocaleString('en-IN')}</span>`:''}</td>
+    <td>${p.badge?`<span class="pill p${p.badge[0]}">${p.badge}</span>`:`<span class="pill p0">—</span>`}</td>
+    <td><div class="ab"><button class="ib" onclick="editProd(${p.id})" title="Edit">✎</button><button class="ib" onclick="delProd(${p.id})" title="Delete" style="color:var(--rose)">✕</button></div></td>
+  </tr>`).join('');
+}
+
+// CATEGORIES
+function saveCat(){
+  const name=(document.getElementById('cName').value||'').trim();if(!name){toast('Enter category name');return;}
+  const obj={name,count:document.getElementById('cCount').value||'',icon:document.getElementById('cIcon').value||'✿',color:document.getElementById('cColor').value};
+  if(eCatId!==null){const i=cms.categories.findIndex(c=>c.id===eCatId);if(i>-1)cms.categories[i]=Object.assign({},cms.categories[i],obj);toast('Category updated ✦');cancelCat();}
+  else{obj.id=Date.now();obj.img='';cms.categories.push(obj);toast('Category added ✦');resetCF();}
+  saveAll();renderCatT();renderCatImgGrid();updBadges();syncPCat();
+}
+function editCat(id){const c=cms.categories.find(x=>x.id===id);if(!c)return;eCatId=id;document.getElementById('cName').value=c.name;document.getElementById('cCount').value=c.count||'';document.getElementById('cIcon').value=c.icon||'';document.getElementById('cColor').value=c.color||'cc1';document.getElementById('catFT').textContent='Edit Category';document.getElementById('cSaveBtn').textContent='✦ Save Changes';document.getElementById('cCancelBtn').style.display='inline-block';}
+function delCat(id){if(!confirm('Delete category?'))return;cms.categories=cms.categories.filter(c=>c.id!==id);saveAll();renderCatT();renderCatImgGrid();updBadges();toast('Deleted');}
+function cancelCat(){eCatId=null;resetCF();document.getElementById('catFT').textContent='Add Category';document.getElementById('cSaveBtn').textContent='✦ Add Category';document.getElementById('cCancelBtn').style.display='none';}
+function resetCF(){['cName','cCount','cIcon'].forEach(id=>document.getElementById(id).value='');document.getElementById('cColor').value='cc1';}
+function renderCatT(){
+  const tb=document.getElementById('cTBody');if(!cms.categories.length){tb.innerHTML='<tr><td colspan="4"><div class="empty-st"><div class="ei">❋</div><p>No categories.</p></div></td></tr>';return;}
+  tb.innerHTML=cms.categories.map(c=>`<tr><td><span style="font-size:16px;margin-right:8px">${c.icon}</span><strong>${c.name}</strong></td><td>${c.count||'—'}</td><td>${c.img?`<img src="${c.img}" style="width:36px;height:36px;object-fit:cover;border:1px solid var(--bd)">`:'<span style="font-size:11px;color:rgba(26,26,26,.35)">No photo</span>'}</td><td><div class="ab"><button class="ib" onclick="editCat(${c.id})">✎</button><button class="ib" onclick="delCat(${c.id})" style="color:var(--rose)">✕</button></div></td></tr>`).join('');
+}
+
+// CATEGORY IMAGES
+function renderCatImgGrid(){
+  const g=document.getElementById('catImgGrid');if(!g)return;
+  g.innerHTML=cms.categories.map(c=>`<div class="cig-card"><div class="cig-hd"><span>${c.icon} ${c.name}</span>${c.img?'<span style="font-size:10px;color:var(--sage)">✓ Has photo</span>':'<span style="font-size:10px;color:rgba(26,26,26,.35)">No photo</span>'}</div><div class="cig-bd">${c.img?`<img src="${c.img}" class="cig-img">`:`<div class="cig-ph">${c.icon}</div>`}<div class="uz" onclick="document.getElementById('ci_${c.id}').click()" ondragover="dg(event,this)" ondragleave="rdg(this)" ondrop="dcatimg(event,${c.id})"><input type="file" id="ci_${c.id}" accept="image/*" onchange="hcatimg(this,${c.id})"><div class="ut" style="font-size:11px">${c.img?'Replace photo':'Upload photo'}</div></div>${c.img?`<button onclick="rmCatImg(${c.id})" style="margin-top:7px;width:100%;background:none;border:1px solid var(--bd);padding:5px;font-size:11px;cursor:pointer;color:var(--rose);font-family:'Jost',sans-serif">✕ Remove Photo</button>`:''}</div></div>`).join('');
+}
+function dcatimg(e,id){e.preventDefault();e.currentTarget.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)rcatimg(f,id);}
+function hcatimg(inp,id){const f=inp.files[0];if(f)rcatimg(f,id);}
+function rcatimg(file,id){const r=new FileReader();r.onload=e=>{const cat=cms.categories.find(c=>c.id===id);if(cat){cat.img=e.target.result;renderCatImgGrid();toast(`Photo set for ${cat.name} — save to apply ✦`);}};r.readAsDataURL(file);}
+function rmCatImg(id){const cat=cms.categories.find(c=>c.id===id);if(cat){cat.img='';renderCatImgGrid();toast('Photo removed — save to apply');}}
+
+// FAQ
+function saveFAQ(){
+  const q=(document.getElementById('faqQ').value||'').trim();const a=(document.getElementById('faqA').value||'').trim();
+  if(!q||!a){toast('Fill in both question and answer');return;}
+  if(!cms.faqs)cms.faqs=[];
+  if(eFaqIdx!==null){cms.faqs[eFaqIdx]={q,a};toast('FAQ updated ✦');cancelFAQ();}
+  else{cms.faqs.push({q,a});toast('FAQ added ✦');document.getElementById('faqQ').value='';document.getElementById('faqA').value='';}
+  saveAll();renderFAQList();updBadges();
+}
+function editFAQ(i){eFaqIdx=i;const f=cms.faqs[i];document.getElementById('faqQ').value=f.q;document.getElementById('faqA').value=f.a;document.getElementById('faqFT').textContent='Edit FAQ';document.getElementById('faqSBtn').textContent='✦ Save Changes';document.getElementById('faqCBtn').style.display='inline-block';document.getElementById('panel-faq').scrollIntoView({behavior:'smooth'});}
+function cancelFAQ(){eFaqIdx=null;document.getElementById('faqQ').value='';document.getElementById('faqA').value='';document.getElementById('faqFT').textContent='Add FAQ';document.getElementById('faqSBtn').textContent='✦ Add FAQ';document.getElementById('faqCBtn').style.display='none';}
+function delFAQ(i){if(!confirm('Delete this FAQ?'))return;cms.faqs.splice(i,1);saveAll();renderFAQList();updBadges();toast('Deleted');}
+function moveFAQ(i,d){const j=i+d;if(j<0||j>=cms.faqs.length)return;[cms.faqs[i],cms.faqs[j]]=[cms.faqs[j],cms.faqs[i]];saveAll();renderFAQList();}
+function resetFAQs(){if(!confirm('Reset to 8 default FAQs?'))return;cms.faqs=FAQ_DEFS.map(f=>({...f}));saveAll();renderFAQList();updBadges();toast('FAQs reset ✦');}
+function renderFAQList(){
+  if(!cms.faqs)cms.faqs=[];updBadges();
+  const el=document.getElementById('faqList');if(!el)return;
+  if(!cms.faqs.length){el.innerHTML='<div class="empty-st"><div class="ei" style="font-size:32px">?</div><p>No custom FAQs yet.<br><small>Default FAQs show on site automatically.</small></p></div>';return;}
+  el.innerHTML=cms.faqs.map((f,i)=>`<div class="fq-row"><div><div class="fq-q">${i+1}. ${f.q}</div><div class="fq-a">${f.a.length>120?f.a.slice(0,120)+'…':f.a}</div></div><div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0"><button class="ib" onclick="moveFAQ(${i},-1)"${i===0?' style="opacity:.3;pointer-events:none"':''}>↑</button><button class="ib" onclick="moveFAQ(${i},1)"${i===cms.faqs.length-1?' style="opacity:.3;pointer-events:none"':''}>↓</button><button class="ib" onclick="editFAQ(${i})">✎</button><button class="ib" onclick="delFAQ(${i})" style="color:var(--rose)">✕</button></div></div>`).join('');
+}
+
+// REVIEWS
+function addRev(){
+  const name=(document.getElementById('rName').value||'').trim();const text=(document.getElementById('rText').value||'').trim();
+  if(!name||!text){toast('Name and review text required');return;}
+  cms.reviews.push({id:Date.now(),name,location:document.getElementById('rLoc').value,stars:parseInt(document.getElementById('rStars').value),avatar:document.getElementById('rAv').value,text,status:document.getElementById('rStatus').value});
+  saveAll();renderRevList();updBadges();['rName','rLoc','rText'].forEach(id=>document.getElementById(id).value='');toast('Review added ✦');
+}
+function togRev(id){const r=cms.reviews.find(x=>x.id===id);if(!r)return;r.status=r.status==='published'?'hidden':'published';saveAll();renderRevList();updBadges();}
+function delRev(id){if(!confirm('Delete review?'))return;cms.reviews=cms.reviews.filter(r=>r.id!==id);saveAll();renderRevList();updBadges();toast('Deleted');}
+function renderRevList(){
+  const el=document.getElementById('revList');
+  if(!cms.reviews.length){el.innerHTML='<div class="empty-st"><div class="ei">♡</div><p>No reviews yet.</p></div>';return;}
+  el.innerHTML=cms.reviews.map(r=>`<div class="rev-row"><div class="rav ${r.avatar}">★</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px"><div><div class="rname">${r.name} <span style="font-weight:300;color:rgba(26,26,26,.4);font-size:12px">· ${r.location||''}</span></div><div class="rstars">${'★'.repeat(r.stars||5)}</div></div><div style="display:flex;gap:5px;align-items:center"><span class="rst-${r.status==='published'?'pub':'hid'}">${r.status}</span><button class="ib" onclick="togRev(${r.id})" title="${r.status==='published'?'Hide':'Publish'}">⇄</button><button class="ib" onclick="delRev(${r.id})" style="color:var(--rose)">✕</button></div></div><div class="rtext">${r.text}</div></div></div>`).join('');
+}
+
+// LOOKBOOK
+function addLB(){
+  const img=tmp.lbImg||document.getElementById('lbUrl').value.trim();if(!img){toast('Please upload an image or paste a URL');return;}
+  if(!cms.lookbook)cms.lookbook=[];
+  cms.lookbook.push({id:Date.now(),caption:document.getElementById('lbCap').value,tag:document.getElementById('lbTag').value,img});
+  tmp.lbImg='';saveAll();renderLBList();updBadges();
+  document.getElementById('lbCap').value='';document.getElementById('lbTag').value='';document.getElementById('lbUrl').value='';
+  const p=document.getElementById('lbImgPrev');if(p){p.style.display='none';p.innerHTML='';}
+  toast('Lookbook image added ✦');
+}
+function delLB(id){if(!confirm('Remove this image?'))return;cms.lookbook=cms.lookbook.filter(i=>i.id!==id);saveAll();renderLBList();updBadges();toast('Removed');}
+function renderLBList(){
+  if(!cms.lookbook)cms.lookbook=[];
+  const el=document.getElementById('lbList');if(!el)return;
+  if(!cms.lookbook.length){el.innerHTML='<div class="empty-st"><div class="ei">◈</div><p>No lookbook images yet.</p></div>';return;}
+  el.innerHTML=cms.lookbook.map(item=>`<div class="lbi">${item.img?`<img class="lbth" src="${item.img}" alt="${item.caption||''}">`:'<div class="lbph">◈</div>'}<div><div style="font-family:\'Cormorant Garamond\',serif;font-size:15px;font-weight:400;margin-bottom:4px">${item.caption||'—'}</div><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(26,26,26,.4)">${item.tag||''}</div></div><button class="ib" onclick="delLB(${item.id})" style="color:var(--rose)">✕</button></div>`).join('');
+}
+
+// VIDEOS
+function addVid(){
+  const title=(document.getElementById('vTitle').value||'').trim();const url=(document.getElementById('vUrl').value||'').trim();
+  if(!title||!url){toast('Please enter title and URL');return;}
+  if(!cms.videos)cms.videos=[];
+  const th=tmp.vTh||'';
+  cms.videos.push({id:Date.now(),title,url,thumb:th});tmp.vTh='';
+  saveAll();renderVidList();updBadges();
+  document.getElementById('vTitle').value='';document.getElementById('vUrl').value='';
+  const p=document.getElementById('vThPrev');if(p){p.style.display='none';p.innerHTML='';}
+  toast('Video added ✦');
+}
+function delVid(id){if(!confirm('Delete video?'))return;cms.videos=cms.videos.filter(v=>v.id!==id);saveAll();renderVidList();updBadges();toast('Deleted');}
+function renderVidList(){
+  if(!cms.videos)cms.videos=[];
+  const el=document.getElementById('vidList');if(!el)return;
+  if(!cms.videos.length){el.innerHTML='<div class="empty-st"><div class="ei">▶</div><p>No videos yet.</p></div>';return;}
+  el.innerHTML=cms.videos.map(v=>{
+    let th=v.thumb||'';if(!th&&v.url){const m=v.url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=))([A-Za-z0-9_-]{11})/);if(m)th=`https://img.youtube.com/vi/${m[1]}/mqdefault.jpg`;}
+    return `<div class="vi">${th?`<div class="vi-th"><img src="${th}" alt="${v.title}"></div>`:'<div class="vi-th">▶</div>'}<div><div class="vi-t">${v.title}</div><div class="vi-u">${v.url}</div></div><button class="ib" onclick="delVid(${v.id})" style="color:var(--rose)">✕</button></div>`;
+  }).join('');
+}
+
+// CONTACT
+function fillCt(){
+  const c=cms.contact;
+  ['phone','email','address','fb','ig','wa','about'].forEach(k=>{const el=document.getElementById('ct'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.value=c[k]||'';});
+}
+function saveCt(){
+  cms.contact={phone:document.getElementById('ctPhone').value,email:document.getElementById('ctEmail').value,address:document.getElementById('ctAddr').value,fb:document.getElementById('ctFb').value,ig:document.getElementById('ctIg').value,wa:document.getElementById('ctWA').value,about:document.getElementById('ctAbout').value};
+  saveAll();toast('Contact info saved ✦');
+}
+
+// ANNOUNCE
+function fillAnn(){document.getElementById('annText').value=cms.announce.text||'';document.getElementById('annShow').checked=cms.announce.show!==false;}
+function saveAnn(){cms.announce.text=document.getElementById('annText').value;cms.announce.show=document.getElementById('annShow').checked;saveAll();toast('Announcement saved ✦');}
+
+// EXPORT / IMPORT
+function exportData(){const b=new Blob([JSON.stringify(cms,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='alainah-cms-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Exported ✦');}
+function importData(){document.getElementById('importFile').click();}
+function handleImport(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=async e=>{try{const d=JSON.parse(e.target.result);Object.keys(d).forEach(k=>{cms[k]=d[k];});await saveAll();init();toast('Imported ✦');}catch(err){toast('Import failed: invalid JSON');}};r.readAsText(f);inp.value='';}
+
+// TOAST
+let tt;
+function toast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3500);}
+
+// INIT
+async function init(){
+  await load();
+  fillHero();fillCt();fillAnn();
+  renderPT();renderCatT();renderRevList();renderVidList();renderLBList();renderFAQList();
+  updBadges();updStorUI();syncPCat();
+}
+
+// UNLOCK
+function unlock(){
+  if(document.getElementById('passInp').value===PASS){document.getElementById('lock').style.display='none';init();}
+  else document.getElementById('lkErr').style.display='block';
+}
+</script>
+</body>
+</html>
